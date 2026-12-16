@@ -81,6 +81,7 @@ tr.sel td:first-child{box-shadow:inset 4px 0 var(--acc)}
       <button id="csv">Scarica CSV</button>
       <button id="share">Copia link con questi dati</button>
       <button id="reset">Dati di esempio</button>
+      <a href="capital-budgeting.xlsx" download style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--acc);color:var(--acc);border-radius:4px;text-decoration:none;font-weight:700">Scarica Excel</a>
     </div>
     <p class="note">I dati iniziali sono di esempio e i valori sono in milioni di euro. Puoi modificare ogni cella: il calcolo si aggiorna da solo. "Greedy" indica la scelta fatta ordinando per indice di redditività (VAN/CAPEX), per confronto.</p>
     <div id="pastebox" hidden style="padding:0 16px 16px">
@@ -202,6 +203,8 @@ def zaino(capex, van, C):
     </div>
     <div>
       <p style="margin-top:0">Il Risolutore standard di Excel accetta <b>al massimo 200 variabili decisionali</b>, quindi 200 progetti sono proprio il limite. Oltre quella soglia si usa il componente aggiuntivo gratuito <b>OpenSolver</b>, che non ha questo limite e usa il solver CBC, oppure si passa a Python.</p>
+      <p><a href="capital-budgeting.xlsx" download style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--acc);color:#fff;font-weight:700;border-radius:4px;text-decoration:none">Scarica il file Excel di esempio</a></p>
+      <p>Il file contiene le istruzioni passo passo, il modello per il Risolutore già impostato sull'esempio e un foglio "DP" che risolve lo stesso problema solo con le formule, con la tabella n × C della programmazione dinamica.</p>
       <p>Il pulsante "Scarica CSV" esporta la tabella con la colonna della scelta ottima, già pronta da aprire in Excel e confrontare con il Risolutore.</p>
     </div>
   </div>
