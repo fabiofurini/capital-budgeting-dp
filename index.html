@@ -27,10 +27,13 @@ button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:
 <style>
 header.wrap{padding-block:40px 24px}
 header p{max-width:70ch;color:var(--mute);margin:0}
+header.wrap{position:relative}
+.lang{float:right;margin:0 0 12px 16px;font-weight:700}
 </style>
 <header class="wrap">
-  <h1>Quali progetti finanziare con un budget fisso?</h1>
-  <p>Inserisci i progetti con il loro CAPEX e il loro VAN e imposta il budget. La pagina trova la combinazione che <b style="color:var(--ink)">massimizza il VAN totale</b> senza superare il budget. Usa la programmazione dinamica dello zaino 0-1 ed è esatta. Sotto trovi come funziona, come si fa in Excel e cosa usare con migliaia di progetti.</p>
+  <button id="lang" class="lang" aria-label="Switch language">English</button>
+  <h1 data-t="t0">Quali progetti finanziare con un budget fisso?</h1>
+  <p data-t="t1">Inserisci i progetti con il loro CAPEX e il loro VAN e imposta il budget. La pagina trova la combinazione che <b style="color:var(--ink)">massimizza il VAN totale</b> senza superare il budget. Usa la programmazione dinamica dello zaino 0-1 ed è esatta. Sotto trovi come funziona, come si fa in Excel e cosa usare con migliaia di progetti.</p>
 </header>
 
 <style>
@@ -59,35 +62,35 @@ tr.sel td:first-child{box-shadow:inset 4px 0 var(--acc)}
 <section class="wrap tool">
   <div class="panel">
     <div class="ctrl">
-      <label>Budget (mln €)<input id="budget" type="text" inputmode="decimal" value="50"></label>
-      <label>Precisione della DP
+      <label><span data-t="lb">Budget (mln €)</span><input id="budget" type="text" inputmode="decimal" value="50"></label>
+      <label><span data-t="lp">Precisione della DP</span>
         <select id="unit">
-          <option value="1">1 mln €</option>
-          <option value="0.1">100.000 €</option>
-          <option value="0.01" selected>10.000 €</option>
-          <option value="0.001">1.000 €</option>
+          <option value="1" data-t="o1">1 mln €</option>
+          <option value="0.1" data-t="o0.1">100.000 €</option>
+          <option value="0.01" selected data-t="o0.01">10.000 €</option>
+          <option value="0.001" data-t="o0.001">1.000 €</option>
         </select>
       </label>
     </div>
     <div class="scroll">
       <table>
-        <thead><tr><th>Progetto</th><th class="n">CAPEX<br>mln €</th><th class="n">VAN<br>mln €</th><th class="n hide-s">VAN/CAPEX</th><th class="n">Ottimo</th><th class="n hide-s">Greedy</th><th></th></tr></thead>
+        <thead><tr><th data-t="t2">Progetto</th><th class="n" data-t="t3">CAPEX<br>mln €</th><th class="n" data-t="t4">VAN<br>mln €</th><th class="n hide-s" data-t="t5">VAN/CAPEX</th><th class="n" data-t="t6">Ottimo</th><th class="n hide-s">Greedy</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
     <div class="tfoot">
-      <button id="add">+ Aggiungi progetto</button>
-      <button id="paste">Incolla da Excel</button>
-      <button id="csv">Scarica CSV</button>
-      <button id="share">Copia link con questi dati</button>
-      <button id="reset">Dati di esempio</button>
-      <a href="capital-budgeting.xlsx" download style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--acc);color:var(--acc);border-radius:4px;text-decoration:none;font-weight:700">Scarica Excel</a>
+      <button id="add" data-t="t7">+ Aggiungi progetto</button>
+      <button id="paste" data-t="t8">Incolla da Excel</button>
+      <button id="csv" data-t="t9">Scarica CSV</button>
+      <button id="share" data-t="t10">Copia link con questi dati</button>
+      <button id="reset" data-t="t11">Dati di esempio</button>
+      <a href="capital-budgeting.xlsx" download style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--acc);color:var(--acc);border-radius:4px;text-decoration:none;font-weight:700" data-t="t12">Scarica Excel</a>
     </div>
-    <p class="note">I dati iniziali sono di esempio e i valori sono in milioni di euro. Puoi modificare ogni cella: il calcolo si aggiorna da solo. "Greedy" indica la scelta fatta ordinando per indice di redditività (VAN/CAPEX), per confronto.</p>
+    <p class="note" data-t="t13">I dati iniziali sono di esempio e i valori sono in milioni di euro. Puoi modificare ogni cella: il calcolo si aggiorna da solo. "Greedy" indica la scelta fatta ordinando per indice di redditività (VAN/CAPEX), per confronto.</p>
     <div id="pastebox" hidden style="padding:0 16px 16px">
-      <p style="margin:0 0 6px;font-size:14px;color:var(--mute)">Incolla tre colonne copiate da Excel: <b>nome, CAPEX, VAN</b>. Vanno bene virgole decimali e righe di intestazione.</p>
+      <p style="margin:0 0 6px;font-size:14px;color:var(--mute)" data-t="t14">Incolla tre colonne copiate da Excel: <b>nome, CAPEX, VAN</b>. Vanno bene virgole decimali e righe di intestazione.</p>
       <textarea id="pastearea" rows="6" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg)"></textarea>
-      <div style="display:flex;gap:10px;margin-top:8px"><button class="pri" id="pasteok">Sostituisci i progetti</button><button id="pastecancel">Annulla</button></div>
+      <div style="display:flex;gap:10px;margin-top:8px"><button class="pri" id="pasteok" data-t="t15">Sostituisci i progetti</button><button id="pastecancel" data-t="t16">Annulla</button></div>
     </div>
   </div>
 
@@ -105,16 +108,16 @@ tr.sel td:first-child{box-shadow:inset 4px 0 var(--acc)}
 .warn{color:var(--acc);font-size:14px;margin:10px 0 0}
 </style>
   <aside class="panel res" aria-live="polite">
-    <p class="lab">VAN totale ottimo</p>
+    <p class="lab" data-t="t17">VAN totale ottimo</p>
     <div class="big" id="vOpt">–</div>
-    <p class="lab" style="margin-top:16px">Budget usato</p>
+    <p class="lab" style="margin-top:16px" data-t="t18">Budget usato</p>
     <div class="bar" id="bar"></div>
     <div style="font-size:14px;color:var(--mute)" id="barTxt"></div>
     <dl class="kv">
-      <dt>Progetti scelti</dt><dd id="kN">–</dd>
-      <dt>VAN con il greedy</dt><dd id="kG">–</dd>
-      <dt>Operazioni della DP (n × C)</dt><dd id="kOps">–</dd>
-      <dt>Tempo di calcolo</dt><dd id="kT">–</dd>
+      <dt data-t="t19">Progetti scelti</dt><dd id="kN">–</dd>
+      <dt data-t="t20">VAN con il greedy</dt><dd id="kG">–</dd>
+      <dt data-t="t21">Operazioni della DP (n × C)</dt><dd id="kOps">–</dd>
+      <dt data-t="t22">Tempo di calcolo</dt><dd id="kT">–</dd>
     </dl>
     <div class="verdict" id="verdict"></div>
     <p class="warn" id="warn"></p>
@@ -135,34 +138,34 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;paddi
 @media(max-width:600px){.grow div{grid-template-columns:100px minmax(0,1fr) 90px}}
 </style>
 <section class="wrap sec">
-  <h2>È il problema dello zaino 0-1</h2>
+  <h2 data-t="t23">È il problema dello zaino 0-1</h2>
   <div class="cols">
     <div>
-      <p>Ogni progetto si fa oppure no (x<sub>i</sub> ∈ {0,1}). Si cerca di massimizzare la somma dei VAN<sub>i</sub>·x<sub>i</sub> rispettando il vincolo che la somma dei CAPEX<sub>i</sub>·x<sub>i</sub> non superi il budget. Nello zaino il budget è la <i>capacità</i>, il CAPEX è il <i>peso</i> e il VAN è il <i>valore</i>.</p>
-      <p>Ordinare i progetti per VAN/CAPEX e prenderli finché c'è budget (il "greedy") è intuitivo, ma non è ottimo: può lasciare budget inutilizzato che un'altra combinazione avrebbe sfruttato meglio. Con i dati di esempio la tabella mostra la differenza.</p>
+      <p data-t="t24">Ogni progetto si fa oppure no (x<sub>i</sub> ∈ {0,1}). Si cerca di massimizzare la somma dei VAN<sub>i</sub>·x<sub>i</sub> rispettando il vincolo che la somma dei CAPEX<sub>i</sub>·x<sub>i</sub> non superi il budget. Nello zaino il budget è la <i>capacità</i>, il CAPEX è il <i>peso</i> e il VAN è il <i>valore</i>.</p>
+      <p data-t="t25">Ordinare i progetti per VAN/CAPEX e prenderli finché c'è budget (il "greedy") è intuitivo, ma non è ottimo: può lasciare budget inutilizzato che un'altra combinazione avrebbe sfruttato meglio. Con i dati di esempio la tabella mostra la differenza.</p>
     </div>
     <div class="card">
-      <h3>Come funziona la DP</h3>
-      <p style="margin-top:0">Sia <b>f(c)</b> il miglior VAN ottenibile con un budget c. Si considerano i progetti uno alla volta. Per ogni budget c, dal più alto al più basso, si sceglie l'opzione migliore tra due:</p>
-      <p style="text-align:center;font-size:18px"><code style="font-size:17px">f(c) = max( f(c), f(c − CAPEX<sub>i</sub>) + VAN<sub>i</sub> )</code></p>
-      <p style="margin-bottom:0">La prima opzione esclude il progetto i, la seconda lo include. Alla fine f(C) è il VAN ottimo. Per sapere <i>quali</i> progetti scegliere si annota in quale caso il progetto è stato preso e si ripercorrono le scelte all'indietro.</p>
+      <h3 data-t="t26">Come funziona la DP</h3>
+      <p style="margin-top:0" data-t="t27">Sia <b>f(c)</b> il miglior VAN ottenibile con un budget c. Si considerano i progetti uno alla volta. Per ogni budget c, dal più alto al più basso, si sceglie l'opzione migliore tra due:</p>
+      <p style="text-align:center;font-size:18px"><code style="font-size:17px" data-t="t28">f(c) = max( f(c), f(c − CAPEX<sub>i</sub>) + VAN<sub>i</sub> )</code></p>
+      <p style="margin-bottom:0" data-t="t29">La prima opzione esclude il progetto i, la seconda lo include. Alla fine f(C) è il VAN ottimo. Per sapere <i>quali</i> progetti scegliere si annota in quale caso il progetto è stato preso e si ripercorrono le scelte all'indietro.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap sec">
-  <h2>Cosa vuol dire O(n·C)</h2>
-  <p>È il numero di passi che fa l'algoritmo, a meno di una costante: <b>n</b> è il numero di progetti e <b>C</b> è il budget espresso in "unità" (budget diviso per la precisione). I due cicli for annidati eseguono la riga della formula esattamente n × C volte. Un computer ne esegue centinaia di milioni al secondo:</p>
+  <h2 data-t="t30">Cosa vuol dire O(n·C)</h2>
+  <p data-t="t31">È il numero di passi che fa l'algoritmo, a meno di una costante: <b>n</b> è il numero di progetti e <b>C</b> è il budget espresso in "unità" (budget diviso per la precisione). I due cicli for annidati eseguono la riga della formula esattamente n × C volte. Un computer ne esegue centinaia di milioni al secondo:</p>
   <div class="grow" id="grow"></div>
-  <p>C conta il budget <i>in unità</i>, non in euro. 50 mln con precisione 10.000 € danno C = 5.000. La stessa cifra con precisione all'euro darebbe C = 50.000.000. Per questo l'algoritmo si dice <i>pseudo-polinomiale</i>: è velocissimo se si sceglie una precisione ragionevole, cosa sempre possibile con dati di budget. Se i CAPEX non sono multipli esatti della precisione, la pagina li arrotonda per eccesso: la soluzione rispetta sempre il budget, e per dati realistici basta scegliere una precisione più fine.</p>
+  <p data-t="t32">C conta il budget <i>in unità</i>, non in euro. 50 mln con precisione 10.000 € danno C = 5.000. La stessa cifra con precisione all'euro darebbe C = 50.000.000. Per questo l'algoritmo si dice <i>pseudo-polinomiale</i>: è velocissimo se si sceglie una precisione ragionevole, cosa sempre possibile con dati di budget. Se i CAPEX non sono multipli esatti della precisione, la pagina li arrotonda per eccesso: la soluzione rispetta sempre il budget, e per dati realistici basta scegliere una precisione più fine.</p>
 </section>
 
 <section class="wrap sec">
-  <h2>Il codice: due cicli for</h2>
+  <h2 data-t="t33">Il codice: due cicli for</h2>
   <div class="cols">
     <div>
-      <button class="copy" data-c="py1">Copia</button>
-<pre id="py1"><code># capex in unità intere (es. migliaia di €), van in €
+      <button class="copy" data-c="py1" data-t="t34">Copia</button>
+<pre id="py1"><code data-t="c1"># capex in unità intere (es. migliaia di €), van in €
 def zaino(capex, van, C):
     n = len(capex)
     f = [0.0] * (C + 1)
@@ -181,45 +184,45 @@ def zaino(capex, van, C):
     return f[C], scelti[::-1]</code></pre>
     </div>
     <div>
-      <p style="margin-top:0">Il ciclo interno va <b>all'indietro</b> sul budget, così ogni progetto si usa al massimo una volta. Andando in avanti lo stesso progetto si potrebbe prendere più volte, e quello sarebbe lo zaino "illimitato".</p>
-      <p>Questa pagina esegue lo stesso algoritmo in JavaScript nel tuo browser. Per le scelte salva un solo bit per cella, quindi gestisce senza problemi migliaia di progetti con C nell'ordine delle decine di migliaia.</p>
+      <p style="margin-top:0" data-t="t35">Il ciclo interno va <b>all'indietro</b> sul budget, così ogni progetto si usa al massimo una volta. Andando in avanti lo stesso progetto si potrebbe prendere più volte, e quello sarebbe lo zaino "illimitato".</p>
+      <p data-t="t36">Questa pagina esegue lo stesso algoritmo in JavaScript nel tuo browser. Per le scelte salva un solo bit per cella, quindi gestisce senza problemi migliaia di progetti con C nell'ordine delle decine di migliaia.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap sec">
-  <h2>In Excel con il Risolutore</h2>
+  <h2 data-t="t37">In Excel con il Risolutore</h2>
   <div class="cols">
     <div class="card">
-      <h3>Il modello in un foglio</h3>
+      <h3 data-t="t38">Il modello in un foglio</h3>
       <ol style="padding-left:20px;margin:0">
-        <li>Colonna A nomi, B CAPEX, C VAN, D la scelta x (celle vuote o 0).</li>
-        <li>F1 = <code>MATR.SOMMA.PRODOTTO(B2:B201;D2:D201)</code> (spesa). In Excel inglese: SUMPRODUCT.</li>
-        <li>F2 = <code>MATR.SOMMA.PRODOTTO(C2:C201;D2:D201)</code> (VAN totale).</li>
-        <li>Risolutore: obiettivo F2, <b>Max</b>; celle variabili D2:D201.</li>
-        <li>Vincoli: <code>D2:D201 = binario</code> e <code>F1 &lt;= budget</code>.</li>
-        <li>Metodo: <b>LP Simplex</b> (usa branch and bound per le variabili binarie). In Opzioni metti "Ottimalità intero" a 0%, altrimenti il Risolutore può fermarsi a una soluzione non ottima.</li>
+        <li data-t="t39">Colonna A nomi, B CAPEX, C VAN, D la scelta x (celle vuote o 0).</li>
+        <li data-t="t40">F1 = <code>MATR.SOMMA.PRODOTTO(B2:B201;D2:D201)</code> (spesa). In Excel inglese: SUMPRODUCT.</li>
+        <li data-t="t41">F2 = <code>MATR.SOMMA.PRODOTTO(C2:C201;D2:D201)</code> (VAN totale).</li>
+        <li data-t="t42">Risolutore: obiettivo F2, <b>Max</b>; celle variabili D2:D201.</li>
+        <li data-t="t43">Vincoli: <code>D2:D201 = binario</code> e <code>F1 &lt;= budget</code>.</li>
+        <li data-t="t44">Metodo: <b>LP Simplex</b> (usa branch and bound per le variabili binarie). In Opzioni metti "Ottimalità intero" a 0%, altrimenti il Risolutore può fermarsi a una soluzione non ottima.</li>
       </ol>
     </div>
     <div>
-      <p style="margin-top:0">Il Risolutore standard di Excel accetta <b>al massimo 200 variabili decisionali</b>, quindi 200 progetti sono proprio il limite. Oltre quella soglia si usa il componente aggiuntivo gratuito <b>OpenSolver</b>, che non ha questo limite e usa il solver CBC, oppure si passa a Python.</p>
-      <p><a href="capital-budgeting.xlsx" download style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--acc);color:#fff;font-weight:700;border-radius:4px;text-decoration:none">Scarica il file Excel di esempio</a></p>
-      <p>Il file contiene le istruzioni passo passo, il modello per il Risolutore già impostato sull'esempio e un foglio "DP" che risolve lo stesso problema solo con le formule, con la tabella n × C della programmazione dinamica.</p>
-      <p>Il pulsante "Scarica CSV" esporta la tabella con la colonna della scelta ottima, già pronta da aprire in Excel e confrontare con il Risolutore.</p>
+      <p style="margin-top:0" data-t="t45">Il Risolutore standard di Excel accetta <b>al massimo 200 variabili decisionali</b>, quindi 200 progetti sono proprio il limite. Oltre quella soglia si usa il componente aggiuntivo gratuito <b>OpenSolver</b>, che non ha questo limite e usa il solver CBC, oppure si passa a Python.</p>
+      <p><a href="capital-budgeting.xlsx" download style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--acc);color:#fff;font-weight:700;border-radius:4px;text-decoration:none" data-t="t46">Scarica il file Excel di esempio</a></p>
+      <p data-t="t47">Il file contiene le istruzioni passo passo, il modello per il Risolutore già impostato sull'esempio e un foglio "DP" che risolve lo stesso problema solo con le formule, con la tabella n × C della programmazione dinamica.</p>
+      <p data-t="t48">Il pulsante "Scarica CSV" esporta la tabella con la colonna della scelta ottima, già pronta da aprire in Excel e confrontare con il Risolutore.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap sec" style="padding-bottom:64px;padding-top:56px">
-  <h2>Con migliaia di progetti</h2>
+  <h2 data-t="t49">Con migliaia di progetti</h2>
   <div class="cols">
     <div>
-      <p style="margin-top:0">Con un solo vincolo di budget la DP regge benissimo anche con migliaia di progetti: 5.000 progetti × 5.000 unità sono 25 milioni di passi, meno di un secondo. Il collo di bottiglia è C, non n.</p>
-      <p>Quando arrivano vincoli reali, come budget su più anni, progetti mutuamente esclusivi o dipendenze ("B solo se A"), si scrive un modello di <b>programmazione lineare intera</b> e lo si dà a un solver MILP: HiGHS (gratuito, incluso in SciPy), CBC, OR-Tools, oppure Gurobi o CPLEX se servono istanze molto grandi.</p>
+      <p style="margin-top:0" data-t="t50">Con un solo vincolo di budget la DP regge benissimo anche con migliaia di progetti: 5.000 progetti × 5.000 unità sono 25 milioni di passi, meno di un secondo. Il collo di bottiglia è C, non n.</p>
+      <p data-t="t51">Quando arrivano vincoli reali, come budget su più anni, progetti mutuamente esclusivi o dipendenze ("B solo se A"), si scrive un modello di <b>programmazione lineare intera</b> e lo si dà a un solver MILP: HiGHS (gratuito, incluso in SciPy), CBC, OR-Tools, oppure Gurobi o CPLEX se servono istanze molto grandi.</p>
     </div>
     <div>
-      <button class="copy" data-c="py2">Copia</button>
-<pre id="py2"><code>import numpy as np
+      <button class="copy" data-c="py2" data-t="t34">Copia</button>
+<pre id="py2"><code data-t="c2">import numpy as np
 from scipy.optimize import milp, LinearConstraint, Bounds
 
 capex = np.array([...]); van = np.array([...]); budget = 50.0
@@ -235,33 +238,55 @@ scelti = np.flatnonzero(res.x &gt; 0.5)
 
 <script>
 {
+const EN={"t0": "Which projects should you fund with a fixed budget?", "t1": "Enter the projects with their CAPEX and NPV and set the budget. The page finds the combination that <b style=\"color:var(--ink)\">maximises total NPV<\/b> without exceeding the budget. It uses the 0-1 knapsack dynamic programme and is exact. Below you'll find how it works, how to do it in Excel and what to use with thousands of projects.", "t2": "Project", "t3": "CAPEX<br>€M", "t4": "NPV<br>€M", "t5": "NPV/CAPEX", "t6": "Optimal", "t7": "+ Add project", "t8": "Paste from Excel", "t9": "Download CSV", "t10": "Copy link with this data", "t11": "Sample data", "t12": "Download Excel", "t13": "The initial data are sample values, in millions of euros. You can edit every cell: the result updates automatically. \"Greedy\" shows the choice made by sorting on the profitability index (NPV/CAPEX), for comparison.", "t14": "Paste three columns copied from Excel: <b>name, CAPEX, NPV<\/b>. Header rows are ignored.", "t15": "Replace projects", "t16": "Cancel", "t17": "Optimal total NPV", "t18": "Budget used", "t19": "Projects selected", "t20": "NPV with greedy", "t21": "DP operations (n × C)", "t22": "Computation time", "t23": "It's the 0-1 knapsack problem", "t24": "Each project is either done or not (x<sub>i<\/sub> ∈ {0,1}). We maximise the sum of NPV<sub>i<\/sub>·x<sub>i<\/sub> subject to the sum of CAPEX<sub>i<\/sub>·x<sub>i<\/sub> not exceeding the budget. In knapsack terms the budget is the <i>capacity<\/i>, CAPEX is the <i>weight<\/i> and NPV is the <i>value<\/i>.", "t25": "Sorting projects by NPV/CAPEX and taking them while budget remains (the \"greedy\" rule) is intuitive but not optimal: it can leave budget unused that another combination would have exploited better. With the sample data the table shows the difference.", "t26": "How the DP works", "t27": "Let <b>f(c)<\/b> be the best NPV achievable with budget c. Projects are considered one at a time. For each budget c, from highest to lowest, we take the better of two options:", "t28": "f(c) = max( f(c), f(c − CAPEX<sub>i<\/sub>) + NPV<sub>i<\/sub> )", "t29": "The first option leaves project i out, the second takes it. At the end f(C) is the optimal NPV. To know <i>which<\/i> projects to pick, we record when a project was taken and trace the choices backwards.", "t30": "What O(n·C) means", "t31": "It's the number of steps the algorithm takes, up to a constant: <b>n<\/b> is the number of projects and <b>C<\/b> is the budget expressed in \"units\" (budget divided by the precision). The two nested for loops run the formula line exactly n × C times. A computer does hundreds of millions of these per second:", "t32": "C counts the budget <i>in units<\/i>, not in euros. €50M at a precision of €10,000 gives C = 5,000; the same amount to the euro would give C = 50,000,000. That is why the algorithm is called <i>pseudo-polynomial<\/i>: it is very fast with a sensible precision, which budget data always allow. If CAPEX values are not exact multiples of the precision, the page rounds them up: the solution always respects the budget, and with realistic data a finer precision is enough.", "t33": "The code: two for loops", "t34": "Copy", "t35": "The inner loop runs <b>backwards<\/b> over the budget, so each project is used at most once. Going forwards the same project could be taken several times, which would be the \"unbounded\" knapsack.", "t36": "This page runs the same algorithm in JavaScript in your browser. It stores one bit per cell for the choices, so it easily handles thousands of projects with C in the tens of thousands.", "t37": "In Excel with Solver", "t38": "The model in one sheet", "t39": "Column A names, B CAPEX, C NPV, D the choice x (empty or 0).", "t40": "F1 = <code>SUMPRODUCT(B2:B201,D2:D201)<\/code> (spend).", "t41": "F2 = <code>SUMPRODUCT(C2:C201,D2:D201)<\/code> (total NPV).", "t42": "Solver: objective F2, <b>Max<\/b>; variable cells D2:D201.", "t43": "Constraints: <code>D2:D201 = binary<\/code> and <code>F1 &lt;= budget<\/code>.", "t44": "Method: <b>Simplex LP<\/b> (it uses branch and bound for the binary variables). In Options set \"Integer Optimality\" to 0%, otherwise Solver may stop at a non-optimal solution.", "t45": "Excel's standard Solver accepts <b>at most 200 decision variables<\/b>, so 200 projects is exactly the limit. Beyond that, use the free <b>OpenSolver<\/b> add-in, which has no such limit and uses the CBC solver, or move to Python.", "t46": "Download the sample Excel file", "t47": "The file (in Italian) contains step-by-step instructions, the Solver model already set up on the example, and a \"DP\" sheet that solves the same problem with formulas only, using the n × C dynamic programming table.", "t48": "The \"Download CSV\" button exports the table with the optimal-choice column, ready to open in Excel and compare with Solver.", "t49": "With thousands of projects", "t50": "With a single budget constraint the DP copes easily with thousands of projects: 5,000 projects × 5,000 units is 25 million steps, under a second. The bottleneck is C, not n.", "t51": "When real-world constraints arrive, such as multi-year budgets, mutually exclusive projects or dependencies (\"B only if A\"), you write an <b>integer linear programming<\/b> model and hand it to a MILP solver: HiGHS (free, included in SciPy), CBC, OR-Tools, or Gurobi or CPLEX for very large instances.", "lb": "Budget (€M)", "lp": "DP precision", "o1": "€1M", "o0.1": "€100,000", "o0.01": "€10,000", "o0.001": "€1,000", "c1": "# capex in integer units (e.g. thousands of €), npv in €\ndef knapsack(capex, npv, C):\n    n = len(capex)\n    f = [0.0] * (C + 1)\n    taken = [[False] * (C + 1) for _ in range(n)]\n    for i in range(n):                      # n projects\n        for c in range(C, capex[i] - 1, -1):  # C budget\n            if f[c - capex[i]] + npv[i] > f[c]:\n                f[c] = f[c - capex[i]] + npv[i]\n                taken[i][c] = True\n    # rebuild the choice\n    chosen, c = [], C\n    for i in range(n - 1, -1, -1):\n        if taken[i][c]:\n            chosen.append(i)\n            c -= capex[i]\n    return f[C], chosen[::-1]", "c2": "import numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\n\ncapex = np.array([...]); npv = np.array([...]); budget = 50.0\nres = milp(c=-npv,                                  # max NPV\n           constraints=LinearConstraint(capex[None, :], ub=budget),\n           integrality=np.ones_like(npv),          # integer x\n           bounds=Bounds(0, 1))                    # x ∈ {0,1}\nchosen = np.flatnonzero(res.x &gt; 0.5)\n# e.g. mutually exclusive projects: add x[a] + x[b] &lt;= 1"};
 const SAMPLE=[
- ["Nuova linea produttiva Nord",18,27.0],["Automazione magazzino",12,15.6],["Impianto fotovoltaico",9,12.2],
- ["Migrazione ERP in cloud",7,8.1],["Apertura filiale Milano",14,19.0],["Rinnovo flotta",6,6.6],
- ["R&D packaging",4,5.8],["Retrofit energetico sede",5,6.3],["E-commerce B2B",8,11.5],
- ["Acquisizione fornitore",22,30.5],["Cybersecurity",3,3.3],["Linea premium",11,14.0]];
+ ["Nuova linea produttiva Nord","New production line North",18,27.0],["Automazione magazzino","Warehouse automation",12,15.6],["Impianto fotovoltaico","Solar PV plant",9,12.2],
+ ["Migrazione ERP in cloud","ERP cloud migration",7,8.1],["Apertura filiale Milano","Milan branch opening",14,19.0],["Rinnovo flotta","Fleet renewal",6,6.6],
+ ["R&D packaging","Packaging R&D",4,5.8],["Retrofit energetico sede","HQ energy retrofit",5,6.3],["E-commerce B2B","B2B e-commerce",8,11.5],
+ ["Acquisizione fornitore","Supplier acquisition",22,30.5],["Cybersecurity","Cybersecurity",3,3.3],["Linea premium","Premium product line",11,14.0]];
 const $=i=>document.getElementById(i);
-const fmt=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
-const n2=x=>Number.isFinite(x)?x.toLocaleString('it-IT',{maximumFractionDigits:3}):'';
-const num=s=>{s=String(s).trim().replace(/\s|€/g,'');if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'');s=s.replace(',','.');const v=parseFloat(s);return Number.isFinite(v)?v:NaN};
+let lang='it';
+try{const q=new URLSearchParams(location.search).get('lang');lang=q==='en'||q==='it'?q:(localStorage.getItem('cb-lang')||'it')}catch(e){}
+const t=(it,en)=>lang==='en'?en:it;
+const LOC=()=>lang==='en'?'en-GB':'it-IT';
+const M=()=>t(' mln €',' €M');
+const fmt=(x,d=1)=>Number.isFinite(x)?x.toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const n2=x=>Number.isFinite(x)?x.toLocaleString(LOC(),{maximumFractionDigits:3}):'';
+const num=s=>{s=String(s).trim().replace(/\s|€/g,'');
+  const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
+  if(c>=0&&d>=0){s=c>d?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'')}
+  else if(c>=0){s=(lang==='en'&&/^-?\d{1,3}(,\d{3})+$/.test(s))?s.replace(/,/g,''):s.replace(',','.')}
+  const v=parseFloat(s);return Number.isFinite(v)?v:NaN};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let P=[];
+const sample=()=>SAMPLE.map(r=>[t(r[0],r[1]),r[2],r[3]]);
+
+// testo statico: originale italiano salvato all'avvio
+const IT={};document.querySelectorAll('[data-t]').forEach(e=>{IT[e.dataset.t]=e.innerHTML});
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=lang==='en'&&EN[k]!=null?EN[k]:IT[k]});
+  document.title=t('Capital budgeting con la programmazione dinamica','Capital budgeting with dynamic programming');
+  $('lang').textContent=lang==='en'?'Italiano':'English';
+  $('lang').setAttribute('aria-label',t('Passa all\u2019inglese','Switch to Italian'));
+  drawGrow();
+}
 
 function load(){
   try{const h=location.hash.match(/^#d=(.+)/);if(h){const o=JSON.parse(decodeURIComponent(escape(atob(h[1]))));P=o.p;$('budget').value=o.b;$('unit').value=o.u;return}}catch(e){}
   try{const o=JSON.parse(localStorage.getItem('cb-knap'));if(o&&o.p){P=o.p;$('budget').value=o.b;$('unit').value=o.u;return}}catch(e){}
-  P=SAMPLE.map(r=>[...r]);
+  P=sample();
 }
 function state(){return{p:P,b:$('budget').value,u:$('unit').value}}
 function save(){try{localStorage.setItem('cb-knap',JSON.stringify(state()))}catch(e){}}
 
 function draw(){
   $('rows').innerHTML=P.map((r,i)=>`<tr data-i="${i}">
-   <td><input aria-label="Nome" data-k="0" value="${esc(r[0])}"></td>
+   <td><input aria-label="${t('Nome','Name')}" data-k="0" value="${esc(r[0])}"></td>
    <td class="n"><input class="num" inputmode="decimal" aria-label="CAPEX" data-k="1" value="${esc(n2(r[1]))}"></td>
-   <td class="n"><input class="num" inputmode="decimal" aria-label="VAN" data-k="2" value="${esc(n2(r[2]))}"></td>
+   <td class="n"><input class="num" inputmode="decimal" aria-label="${t('VAN','NPV')}" data-k="2" value="${esc(n2(r[2]))}"></td>
    <td class="n hide-s" data-pi></td><td class="n tick" data-o></td><td class="n hide-s" data-g></td>
-   <td><button class="del" aria-label="Elimina">✕</button></td></tr>`).join('');
+   <td><button class="del" aria-label="${t('Elimina','Delete')}">✕</button></td></tr>`).join('');
   solve();
 }
 
@@ -269,7 +294,7 @@ function draw(){
 function knap(w,v,C){
   const n=w.length,W=C+1,f=new Float64Array(W),keep=new Uint8Array(Math.ceil(n*W/8)||1);
   for(let i=0;i<n;i++){const wi=w[i],vi=v[i],base=i*W;
-    for(let c=C;c>=wi;c--){const t=f[c-wi]+vi;if(t>f[c]+1e-9){f[c]=t;const b=base+c;keep[b>>3]|=1<<(b&7)}}}
+    for(let c=C;c>=wi;c--){const x=f[c-wi]+vi;if(x>f[c]+1e-9){f[c]=x;const b=base+c;keep[b>>3]|=1<<(b&7)}}}
   const sel=[];let c=C;
   for(let i=n-1;i>=0;i--){const b=i*W+c;if((keep[b>>3]>>(b&7))&1){sel.push(i);c-=w[i]}}
   return{val:f[C],sel};
@@ -280,16 +305,15 @@ function solve(){
   const B=num($('budget').value),u=+$('unit').value,warn=[];
   const ok=P.map((r,i)=>i).filter(i=>Number.isFinite(P[i][1])&&Number.isFinite(P[i][2])&&P[i][1]>=0&&P[i][2]>0);
   const rows=[...$('rows').children];
-  if(!(B>=0)){$('warn').textContent='Inserisci un budget valido.';return}
+  if(!(B>=0)){$('warn').textContent=t('Inserisci un budget valido.','Enter a valid budget.');return}
   const C=Math.floor(B/u+1e-9);
   let rounded=0;
   const w=ok.map(i=>{const x=P[i][1]/u,k=Math.ceil(x-1e-9);if(Math.abs(x-Math.round(x))>1e-9)rounded++;return k});
   const v=ok.map(i=>P[i][2]);
   const cells=ok.length*(C+1);
-  if(cells>8e8){$('warn').textContent=`n × C = ${fmt(cells,0)} è troppo per il browser: scegli una precisione più grossolana.`;return}
+  if(cells>8e8){$('warn').textContent=t(`n × C = ${fmt(cells,0)} è troppo per il browser: scegli una precisione più grossolana.`,`n × C = ${fmt(cells,0)} is too much for the browser: choose a coarser precision.`);return}
   const t0=performance.now();const r=knap(w,v,C);const ms=performance.now()-t0;
   const opt=new Set(r.sel.map(k=>ok[k]));
-  // greedy per indice di redditività
   const gs=new Set();let left=B;
   [...ok].sort((a,b)=>P[b][2]/P[b][1]-P[a][2]/P[a][1]).forEach(i=>{if(P[i][1]<=left+1e-9){gs.add(i);left-=P[i][1]}});
   let vg=0;gs.forEach(i=>vg+=P[i][2]);
@@ -298,53 +322,69 @@ function solve(){
     tr.querySelector('[data-pi]').textContent=p[1]>0?fmt(p[2]/p[1],2):'–';
     tr.querySelector('[data-o]').textContent=opt.has(i)?'✓':'';
     tr.querySelector('[data-g]').textContent=gs.has(i)?'✓':''});
-  $('vOpt').textContent=fmt(vo)+' mln €';
+  $('vOpt').textContent=fmt(vo)+M();
   $('bar').innerHTML=[...opt].map(i=>`<span style="width:${B>0?P[i][1]/B*100:0}%" title="${esc(P[i][0])}"></span>`).join('');
-  $('barTxt').textContent=`${fmt(used)} di ${fmt(B)} mln € (residuo ${fmt(B-used)})`;
-  $('kN').textContent=`${opt.size} su ${P.length}`;
-  $('kG').textContent=fmt(vg)+' mln €';
+  $('barTxt').textContent=t(`${fmt(used)} di ${fmt(B)} mln € (residuo ${fmt(B-used)})`,`${fmt(used)} of ${fmt(B)} €M (left ${fmt(B-used)})`);
+  $('kN').textContent=t(`${opt.size} su ${P.length}`,`${opt.size} of ${P.length}`);
+  $('kG').textContent=fmt(vg)+M();
   $('kOps').textContent=`${ok.length} × ${fmt(C,0)} = ${fmt(ok.length*C,0)}`;
   $('kT').textContent=ms<1?'< 1 ms':fmt(ms,0)+' ms';
   const gap=vo-vg;
-  $('verdict').textContent=gap>1e-6?`La DP guadagna ${fmt(gap)} mln € di VAN in più rispetto al greedy (+${fmt(gap/vg*100)}%).`:'Qui il greedy arriva all\u2019ottimo, ma in generale non è garantito.';
-  if(rounded)warn.push(`${rounded} CAPEX non sono multipli di ${fmt(u,u<0.01?3:2)} mln e sono stati arrotondati per eccesso: aumenta la precisione per un risultato esatto.`);
-  if(ok.length<P.length)warn.push(`${P.length-ok.length} progetti esclusi perché hanno VAN ≤ 0 o dati non validi.`);
+  $('verdict').textContent=gap>1e-6
+    ?t(`La DP guadagna ${fmt(gap)} mln € di VAN in più rispetto al greedy (+${fmt(gap/vg*100)}%).`,`The DP gains ${fmt(gap)} €M more NPV than greedy (+${fmt(gap/vg*100)}%).`)
+    :t('Qui il greedy arriva all\u2019ottimo, ma in generale non è garantito.','Here greedy reaches the optimum, but in general that is not guaranteed.');
+  if(rounded)warn.push(t(`${rounded} CAPEX non sono multipli di ${fmt(u,u<0.01?3:2)} mln e sono stati arrotondati per eccesso: aumenta la precisione per un risultato esatto.`,`${rounded} CAPEX values are not multiples of ${fmt(u,u<0.01?3:2)} €M and were rounded up: increase the precision for an exact result.`));
+  if(ok.length<P.length)warn.push(t(`${P.length-ok.length} progetti esclusi perché hanno VAN ≤ 0 o dati non validi.`,`${P.length-ok.length} projects excluded because NPV ≤ 0 or data are invalid.`));
   $('warn').textContent=warn.join(' ');
   save();
 }
 const later=()=>{clearTimeout(timer);timer=setTimeout(solve,150)};
 
-$('rows').addEventListener('input',e=>{const t=e.target,i=+t.closest('tr').dataset.i,k=+t.dataset.k;P[i][k]=k?num(t.value):t.value;later()});
+$('rows').addEventListener('input',e=>{const x=e.target,i=+x.closest('tr').dataset.i,k=+x.dataset.k;P[i][k]=k?num(x.value):x.value;later()});
 $('rows').addEventListener('click',e=>{if(e.target.closest('.del')){P.splice(+e.target.closest('tr').dataset.i,1);draw()}});
 $('budget').addEventListener('input',later);$('unit').addEventListener('change',solve);
-$('add').onclick=()=>{P.push([`Progetto ${P.length+1}`,1,1]);draw();$('rows').lastElementChild.querySelector('input').select()};
-$('reset').onclick=()=>{P=SAMPLE.map(r=>[...r]);$('budget').value=50;$('unit').value='0.01';history.replaceState(null,'',location.pathname);draw()};
+$('add').onclick=()=>{P.push([`${t('Progetto','Project')} ${P.length+1}`,1,1]);draw();$('rows').lastElementChild.querySelector('input').select()};
+$('reset').onclick=()=>{P=sample();$('budget').value=50;$('unit').value='0.01';history.replaceState(null,'',location.pathname+location.search);draw()};
 $('paste').onclick=()=>{$('pastebox').hidden=false;$('pastearea').focus()};
 $('pastecancel').onclick=()=>{$('pastebox').hidden=true};
 $('pasteok').onclick=()=>{
   const out=[];for(const line of $('pastearea').value.split(/\r?\n/)){if(!line.trim())continue;
     const sep=line.includes('\t')?'\t':line.includes(';')?';':',';const c=line.split(sep);
     if(c.length<3)continue;const a=num(c[c.length-2]),b=num(c[c.length-1]);
-    if(Number.isFinite(a)&&Number.isFinite(b))out.push([c.slice(0,c.length-2).join(' ').trim()||`Progetto ${out.length+1}`,a,b])}
-  if(out.length){P=out;$('pastebox').hidden=true;$('pastearea').value='';draw()}
-  else $('pastearea').setCustomValidity?.('')};
+    if(Number.isFinite(a)&&Number.isFinite(b))out.push([c.slice(0,c.length-2).join(' ').trim()||`${t('Progetto','Project')} ${out.length+1}`,a,b])}
+  if(out.length){P=out;$('pastebox').hidden=true;$('pastearea').value='';draw()}};
 $('csv').onclick=()=>{
   const opt=new Set([...$('rows').children].map((tr,i)=>tr.classList.contains('sel')?i:-1));
-  const L=['Progetto;CAPEX;VAN;Scelto'].concat(P.map((r,i)=>[`"${String(r[0]).replace(/"/g,'""')}"`,fmt(r[1],2),fmt(r[2],2),opt.has(i)?1:0].join(';')));
+  const sep=lang==='en'?',':';';
+  const L=[t('Progetto;CAPEX;VAN;Scelto','Project,CAPEX,NPV,Selected')].concat(P.map((r,i)=>[`"${String(r[0]).replace(/"/g,'""')}"`,`"${fmt(r[1],2)}"`,`"${fmt(r[2],2)}"`,opt.has(i)?1:0].join(sep)));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'}));a.download='capital-budgeting.csv';a.click()};
 $('share').onclick=async()=>{
-  const url=location.origin+location.pathname+'#d='+btoa(unescape(encodeURIComponent(JSON.stringify(state()))));
+  const url=location.origin+location.pathname+'?lang='+lang+'#d='+btoa(unescape(encodeURIComponent(JSON.stringify(state()))));
   history.replaceState(null,'',url);
-  try{await navigator.clipboard.writeText(url);$('share').textContent='Link copiato ✓'}catch(e){$('share').textContent='Link nella barra degli indirizzi'}
-  setTimeout(()=>$('share').textContent='Copia link con questi dati',2500)};
-document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).innerText);b.textContent='Copiato ✓'}catch(e){b.textContent='Selezionalo e copia'}setTimeout(()=>b.textContent='Copia',2000)});
+  const b=$('share');
+  try{await navigator.clipboard.writeText(url);b.textContent=t('Link copiato ✓','Link copied ✓')}catch(e){b.textContent=t('Link nella barra degli indirizzi','Link is in the address bar')}
+  setTimeout(()=>b.innerHTML=lang==='en'?EN[b.dataset.t]:IT[b.dataset.t],2500)};
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+  try{await navigator.clipboard.writeText($(b.dataset.c).innerText);b.textContent=t('Copiato ✓','Copied ✓')}catch(e){b.textContent=t('Selezionalo e copia','Select it and copy')}
+  setTimeout(()=>b.innerHTML=lang==='en'?EN[b.dataset.t]:IT[b.dataset.t],2000)});
 
-// grafico crescita n×C
-const G=[["12 progetti, 50 mln a 10k €",12*5000],["200 progetti, 50 mln a 10k €",200*5000],["2.000 progetti, 500 mln a 100k €",2000*5000],["5.000 progetti, 50 mln a 1k €",5000*50000]];
-const mx=Math.log10(G[G.length-1][1]);
-$('grow').innerHTML=G.map(([l,o])=>`<div><span>${l}</span><i style="width:${Math.log10(o)/mx*100}%"></i><b>${fmt(o,0)} passi</b></div>`).join('')+'<p style="font-size:13px;color:var(--mute);margin:4px 0 0">Scala logaritmica. Anche l\u2019ultima riga richiede circa un secondo.</p>';
+$('lang').onclick=()=>{
+  const old=lang;lang=lang==='en'?'it':'en';
+  try{localStorage.setItem('cb-lang',lang)}catch(e){}
+  try{const q=new URLSearchParams(location.search);q.set('lang',lang);history.replaceState(null,'',location.pathname+'?'+q+location.hash)}catch(e){}
+  // traduce i nomi dei progetti di esempio non modificati
+  const from=old==='en'?1:0,to=1-from;
+  P.forEach(r=>{const s=SAMPLE.find(x=>x[from]===r[0]);if(s)r[0]=s[to]});
+  applyLang();draw();
+};
 
-load();draw();
+function drawGrow(){
+  const G=[[t('12 progetti, 50 mln a 10k €','12 projects, €50M in €10k steps'),12*5000],[t('200 progetti, 50 mln a 10k €','200 projects, €50M in €10k steps'),200*5000],[t('2.000 progetti, 500 mln a 100k €','2,000 projects, €500M in €100k steps'),2000*5000],[t('5.000 progetti, 50 mln a 1k €','5,000 projects, €50M in €1k steps'),5000*50000]];
+  const mx=Math.log10(G[G.length-1][1]);
+  $('grow').innerHTML=G.map(([l,o])=>`<div><span>${l}</span><i style="width:${Math.log10(o)/mx*100}%"></i><b>${fmt(o,0)} ${t('passi','steps')}</b></div>`).join('')+`<p style="font-size:13px;color:var(--mute);margin:4px 0 0">${t('Scala logaritmica. Anche l\u2019ultima riga richiede circa un secondo.','Log scale. Even the last row takes about a second.')}</p>`;
+}
+
+load();applyLang();draw();
 }
 </script>
 </body>
